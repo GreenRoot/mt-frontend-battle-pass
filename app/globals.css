@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --bg: #0c1220;
+  --bg-card: #111827;
+  --gold: #f59e0b;
+  --gold-dim: #c47f17;
+  --emerald: #059669;
+  --emerald-bright: #34d399;
+  --seg-empty: #131e30;
+  --text-primary: #f1f5f9;
+  --text-meta: #475569;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+/* Emerald segments fill in left-to-right */
+@keyframes fill-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Last gold segment glow pulse */
+@keyframes glow-pulse-gold {
+  0%, 100% { box-shadow: 0 0 5px rgba(251,191,36,0.9), 0 0 10px rgba(251,191,36,0.4); }
+  50%       { box-shadow: 0 0 10px rgba(251,191,36,1),  0 0 20px rgba(251,191,36,0.7); }
+}
+
+/* Last emerald segment glow pulse */
+@keyframes glow-pulse-emerald {
+  0%, 100% { box-shadow: 0 0 5px rgba(52,211,153,0.9), 0 0 10px rgba(52,211,153,0.4); }
+  50%       { box-shadow: 0 0 10px rgba(52,211,153,1),  0 0 20px rgba(52,211,153,0.7); }
+}
+
+/* Card border flash on data refresh */
+@keyframes border-flash {
+  0%   { border-color: rgba(245,158,11,0.8); }
+  100% { border-color: rgba(245,158,11,0.1); }
+}
+
+.card-flash {
+  animation: border-flash 3s ease-out forwards;
+}
+
+/* Animated number glow on increase */
+@keyframes num-glow {
+  0%   { text-shadow: 0 0 8px rgba(245,158,11,0.9); }
+  100% { text-shadow: none; }
+}
+
+.num-glow {
+  animation: num-glow 3s ease-out forwards;
 }
