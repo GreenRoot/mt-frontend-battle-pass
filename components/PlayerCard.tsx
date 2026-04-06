@@ -42,10 +42,10 @@ export function PlayerCard({ snapshot, prevSnapshot }: Props) {
       {/* Header */}
       <div>
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-2xl font-black tracking-tight text-[var(--text-primary)]">
+          <h2 className="text-2xl font-black tracking-tight text-(--text-primary)">
             {snapshot.player}
           </h2>
-          <span className="text-xs font-semibold uppercase tracking-widest text-[var(--text-meta)]">
+          <span className="text-xs font-semibold uppercase tracking-widest text-(--text-meta)">
             S{snapshot.season_num}
           </span>
         </div>
@@ -54,7 +54,7 @@ export function PlayerCard({ snapshot, prevSnapshot }: Props) {
             className="w-1.5 h-1.5 rounded-full flex-shrink-0"
             style={{ background: bought ? 'var(--gold)' : 'var(--text-meta)' }}
           />
-          <span className="text-xs font-semibold uppercase tracking-widest text-[var(--text-meta)]">
+          <span className="text-xs font-semibold uppercase tracking-widest text-(--text-meta)">
             {bought ? 'Боевой пропуск куплен' : 'Без пропуска'}
           </span>
         </div>
@@ -63,7 +63,7 @@ export function PlayerCard({ snapshot, prevSnapshot }: Props) {
       {/* Overall progress */}
       <div className="flex flex-col gap-1.5">
         <div className="flex justify-between items-baseline">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[var(--text-meta)]">
+          <span className="text-xs font-semibold uppercase tracking-widest text-(--text-meta)">
             Общий прогресс
           </span>
           <span className="text-sm font-bold" style={{ color: 'var(--gold)' }}>
@@ -71,7 +71,7 @@ export function PlayerCard({ snapshot, prevSnapshot }: Props) {
           </span>
         </div>
         <SegmentedBar max={max} prev={prevPts} today={delta.total} height={14} />
-        <div className="flex justify-between text-xs font-mono text-[var(--text-meta)]">
+        <div className="flex justify-between text-xs font-mono text-(--text-meta)">
           <span>
             <AnimatedNumber
               value={pts}

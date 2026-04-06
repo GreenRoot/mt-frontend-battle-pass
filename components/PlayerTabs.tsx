@@ -30,8 +30,8 @@ export function PlayerTabs({ active }: Props) {
           className={[
             'px-4 py-1.5 text-sm font-semibold uppercase tracking-widest transition-colors',
             active === tab.value
-              ? 'text-[var(--gold)] border-b-2 border-[var(--gold)]'
-              : 'text-[var(--text-meta)] border-b-2 border-transparent hover:text-[var(--text-primary)]',
+              ? 'text-(--gold) border-b-2 border-(--gold)'
+              : 'text-(--text-meta) border-b-2 border-transparent hover:text-(--text-primary)',
           ].join(' ')}
         >
           {tab.label}

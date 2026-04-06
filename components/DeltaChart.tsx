@@ -43,7 +43,7 @@ export function DeltaChart({ alxData, ivanData, filter }: Props) {
 
   if (data.length === 0) {
     return (
-      <div className="flex items-center justify-center h-32 text-[var(--text-meta)] text-sm">
+      <div className="flex items-center justify-center h-32 text-(--text-meta) text-sm">
         Нет данных
       </div>
     )
@@ -51,7 +51,7 @@ export function DeltaChart({ alxData, ivanData, filter }: Props) {
 
   return (
     <div className="w-full" style={{ height: 180 }}>
-      <div className="text-xs font-semibold uppercase tracking-widest text-[var(--text-meta)] mb-3">
+      <div className="text-xs font-semibold uppercase tracking-widest text-(--text-meta) mb-3">
         Очки за день
       </div>
       <ResponsiveContainer width="100%" height="100%">
@@ -88,7 +88,7 @@ export function DeltaChart({ alxData, ivanData, filter }: Props) {
               fontSize: 11,
               color: '#f1f5f9',
             }}
-            labelFormatter={formatDate}
+            labelFormatter={(label) => formatDate(String(label))}
           />
           {(filter === 'both' || filter === 'alx') && (
             <Area

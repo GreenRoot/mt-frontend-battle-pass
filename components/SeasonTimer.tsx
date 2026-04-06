@@ -29,10 +29,10 @@ export function SeasonTimer() {
 
   return (
     <div className="flex items-center gap-2 text-sm">
-      <span className="text-[var(--text-meta)] uppercase tracking-widest text-xs font-semibold">
+      <span className="text-(--text-meta) uppercase tracking-widest text-xs font-semibold">
         До конца сезона:
       </span>
-      <span className="font-mono font-bold text-[var(--gold)]">
+      <span className="font-mono font-bold text-(--gold)">
         {formatCountdown(remaining)}
       </span>
     </div>

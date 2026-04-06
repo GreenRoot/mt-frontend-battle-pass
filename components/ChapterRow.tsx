@@ -13,13 +13,13 @@ export function ChapterRow({ chapter, todayDelta }: Props) {
   return (
     <div className="flex flex-col gap-1">
       <div className="flex justify-between items-baseline">
-        <span className="text-xs font-semibold uppercase tracking-widest text-[var(--text-meta)]">
+        <span className="text-xs font-semibold uppercase tracking-widest text-(--text-meta)">
           Глава {chapter.id}
           {chapter.completed && (
-            <span className="ml-2 text-[var(--gold)]">✓</span>
+            <span className="ml-2 text-(--gold)">✓</span>
           )}
         </span>
-        <span className="text-xs font-mono text-[var(--text-meta)]">
+        <span className="text-xs font-mono text-(--text-meta)">
           <AnimatedNumber
             value={chapter.points}
             format={n => Math.round(n).toLocaleString('ru')}
