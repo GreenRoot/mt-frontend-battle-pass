@@ -90,7 +90,7 @@ function DashboardContent() {
           {/* Player cards */}
           <div
             className={`grid gap-4 mb-6 ${
-              filter === 'both' ? 'grid-cols-2' : 'grid-cols-1 max-w-lg'
+              filter === 'both' ? 'grid-cols-2' : 'grid-cols-1'
             }`}
           >
             {showAlx && alxSnap && (

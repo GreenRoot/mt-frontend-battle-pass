@@ -1,5 +1,6 @@
 import { SegmentedBar } from './SegmentedBar'
 import { AnimatedNumber } from './AnimatedNumber'
+import { CHAPTER_NAMES } from '@/lib/battlePass'
 import type { Chapter } from '@/types/battlePass'
 
 interface Props {
@@ -9,12 +10,13 @@ interface Props {
 
 export function ChapterRow({ chapter, todayDelta }: Props) {
   const prevPoints = Math.max(0, chapter.points - todayDelta)
+  const name = CHAPTER_NAMES[chapter.id] ?? `Глава ${chapter.id}`
 
   return (
     <div className="flex flex-col gap-1">
       <div className="flex justify-between items-baseline">
         <span className="text-xs font-semibold uppercase tracking-widest text-(--text-meta)">
-          Глава {chapter.id}
+          {name}
           {chapter.completed && (
             <span className="ml-2 text-(--gold)">✓</span>
           )}

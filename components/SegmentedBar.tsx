@@ -9,9 +9,10 @@ interface Props {
   prev: number   // points accumulated before today
   today: number  // points accumulated today
   height?: number
+  variant?: 'default' | 'time'  // 'time' uses red segments instead of gold
 }
 
-export function SegmentedBar({ max, prev, today, height = 14 }: Props) {
+export function SegmentedBar({ max, prev, today, height = 14, variant = 'default' }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
   const [animKey, setAnimKey] = useState(0)
@@ -68,10 +69,18 @@ export function SegmentedBar({ max, prev, today, height = 14 }: Props) {
         let opacity: number | undefined
 
         if (isGold) {
-          if (today === 0 && isLast) {
+          if (variant === 'time') {
+            if (today === 0 && isLast) {
+              bg = '#ef4444'
+              boxShadow = '0 0 5px rgba(239,68,68,0.95)'
+              animation = 'glow-pulse-red 1s ease-in-out 0ms 3 normal forwards'
+            } else {
+              bg = '#991b1b'
+              boxShadow = '0 0 2px rgba(153,27,27,0.4)'
+            }
+          } else if (today === 0 && isLast) {
             bg = '#fbbf24'
             boxShadow = '0 0 5px rgba(251,191,36,0.95)'
-            // shorthand: name duration easing delay count fill
             animation = 'glow-pulse-gold 1s ease-in-out 0ms 3 normal forwards'
           } else {
             bg = 'var(--gold-dim)'

@@ -1,5 +1,14 @@
 import type { Snapshot } from '@/types/battlePass'
 
+export const CHAPTER_ORDER = [191, 192, 193, 194]
+
+export const CHAPTER_NAMES: Record<number, string> = {
+  191: '108 минут',
+  192: 'Лунная соната',
+  193: 'Покорители космоса',
+  194: 'Ключ на старт',
+}
+
 export function totalPoints(snapshot: Snapshot): { pts: number; max: number; pct: number } {
   const pts = snapshot.chapters.reduce((s, c) => s + c.points, 0)
   const max = snapshot.chapters.reduce((s, c) => s + c.maxPoints, 0)
