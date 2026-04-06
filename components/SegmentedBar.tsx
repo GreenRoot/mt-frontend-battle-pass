@@ -65,31 +65,30 @@ export function SegmentedBar({ max, prev, today, height = 14 }: Props) {
         let bg = 'var(--seg-empty)'
         let boxShadow = 'none'
         let animation: string | undefined
-        let animationDelay: string | undefined
-        let animationFillMode: string | undefined
         let opacity: number | undefined
 
         if (isGold) {
           if (today === 0 && isLast) {
             bg = '#fbbf24'
             boxShadow = '0 0 5px rgba(251,191,36,0.95)'
-            animation = 'glow-pulse-gold 1s ease-in-out 3'
+            // shorthand: name duration easing delay count fill
+            animation = 'glow-pulse-gold 1s ease-in-out 0ms 3 normal forwards'
           } else {
             bg = 'var(--gold-dim)'
             boxShadow = '0 0 2px rgba(196,127,23,0.4)'
           }
         } else if (isEmerald) {
           const segIndex = i - prevN
+          const delay = Math.round((segIndex / Math.max(todayN, 1)) * 3000)
           bg = isLast ? 'var(--emerald-bright)' : 'var(--emerald)'
           boxShadow = isLast
             ? '0 0 5px rgba(52,211,153,0.95)'
             : '0 0 2px rgba(5,150,105,0.4)'
           opacity = 0
+          // Embed delay and fill-mode into the shorthand — no separate animationDelay/animationFillMode
           animation = isLast
-            ? 'fill-in 0.05s ease-out forwards, glow-pulse-emerald 1s ease-in-out 3s 3'
-            : 'fill-in 0.05s ease-out forwards'
-          animationDelay = `${(segIndex / Math.max(todayN, 1)) * 3000}ms`
-          animationFillMode = 'forwards'
+            ? `fill-in 0.05s ease-out ${delay}ms 1 normal forwards, glow-pulse-emerald 1s ease-in-out ${delay + 3000}ms 3 normal forwards`
+            : `fill-in 0.05s ease-out ${delay}ms 1 normal forwards`
         }
 
         // Only emerald segments get animKey so only they remount when today changes.
@@ -108,8 +107,6 @@ export function SegmentedBar({ max, prev, today, height = 14 }: Props) {
               boxShadow,
               opacity,
               animation,
-              animationDelay,
-              animationFillMode,
             }}
           />
         )
