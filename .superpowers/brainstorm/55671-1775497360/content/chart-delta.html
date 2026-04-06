@@ -1,0 +1,139 @@
+<h2>График — очки за каждый день</h2>
+<p class="subtitle">Столбики = сколько набрано за день. Сегодня выделен.</p>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&display=swap');
+.preview { background: #0c1220; border-radius: 8px; padding: 14px; font-family:'Inter',sans-serif; }
+.pname { font-size:16px; font-weight:900; color:#f1f5f9; }
+.meta { font-size:10px; font-weight:600; color:#475569; letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+.bar-mini { height:10px; background:#080e18; border-radius:2px; overflow:hidden; display:flex; gap:1px; margin:8px 0; }
+.chart-label { font-size:9px; font-weight:600; color:#374151; letter-spacing:2px; text-transform:uppercase; margin-bottom:8px; }
+</style>
+
+<div class="cards">
+
+  <div class="card" data-choice="bars" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0c1220; padding:14px; display:flex; flex-direction:column; gap:8px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="preview"><div class="pname">ALX_GREEN</div><div class="meta">72% · +180 сегодня</div><div class="bar-mini" id="bm1"></div></div>
+        <div class="preview"><div class="pname">P1AN_1VAN</div><div class="meta">55% · +95 сегодня</div><div class="bar-mini" id="bm2"></div></div>
+      </div>
+      <!-- Bar chart -->
+      <div class="preview">
+        <div class="chart-label">Очки за день</div>
+        <svg width="100%" height="80" viewBox="0 0 300 80" preserveAspectRatio="none" id="chart-bars">
+          <!-- Grid lines -->
+          <line x1="0" y1="0"  x2="300" y2="0"  stroke="#131e30" stroke-width="1"/>
+          <line x1="0" y1="26" x2="300" y2="26" stroke="#131e30" stroke-width="1"/>
+          <line x1="0" y1="52" x2="300" y2="52" stroke="#131e30" stroke-width="1"/>
+
+          <!-- ALX bars (gold) -->
+          <rect x="2"   y="44" width="9" height="36" fill="#c47f17" rx="1"/>
+          <rect x="23"  y="52" width="9" height="28" fill="#c47f17" rx="1"/>
+          <rect x="44"  y="38" width="9" height="42" fill="#c47f17" rx="1"/>
+          <rect x="65"  y="48" width="9" height="32" fill="#c47f17" rx="1"/>
+          <rect x="86"  y="30" width="9" height="50" fill="#c47f17" rx="1"/>
+          <rect x="107" y="42" width="9" height="38" fill="#c47f17" rx="1"/>
+          <!-- today ALX (emerald) -->
+          <rect x="128" y="20" width="9" height="60" fill="#059669" rx="1"/>
+          <rect x="128" y="20" width="9" height="3"  fill="#34d399" rx="1"/>
+
+          <!-- IVAN bars (gold dimmer) -->
+          <rect x="14"  y="56" width="9" height="24" fill="#7c4f0a" rx="1"/>
+          <rect x="35"  y="60" width="9" height="20" fill="#7c4f0a" rx="1"/>
+          <rect x="56"  y="50" width="9" height="30" fill="#7c4f0a" rx="1"/>
+          <rect x="77"  y="58" width="9" height="22" fill="#7c4f0a" rx="1"/>
+          <rect x="98"  y="46" width="9" height="34" fill="#7c4f0a" rx="1"/>
+          <rect x="119" y="54" width="9" height="26" fill="#7c4f0a" rx="1"/>
+          <!-- today IVAN (emerald dimmer) -->
+          <rect x="140" y="38" width="9" height="42" fill="#065f46" rx="1"/>
+          <rect x="140" y="38" width="9" height="3"  fill="#10b981" rx="1"/>
+
+          <!-- Today marker -->
+          <line x1="133" y1="0" x2="133" y2="80" stroke="#1e3a5f" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <text x="135" y="8" font-size="7" fill="#1e3a5f" font-weight="600" font-family="Inter,sans-serif">СЕГОДНЯ</text>
+
+          <!-- Legend -->
+          <rect x="170" y="5"  width="8" height="8" fill="#c47f17" rx="1"/>
+          <text x="181" y="13" font-size="8" fill="#f59e0b" font-weight="600" font-family="Inter,sans-serif">ALX</text>
+          <rect x="200" y="5"  width="8" height="8" fill="#7c4f0a" rx="1"/>
+          <text x="211" y="13" font-size="8" fill="#92400e" font-weight="600" font-family="Inter,sans-serif">IVN</text>
+        </svg>
+        <div style="display:flex; justify-content:space-between; font-size:8px; color:#1e293b; letter-spacing:1px; margin-top:2px;">
+          <span>6 дней назад</span><span>сегодня</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Столбчатый — оба игрока рядом</h3>
+      <p>Золотой = ALX, тёмно-золотой = Ivan. Сегодня — изумрудный. Сразу виден темп и кто активнее играл в каждый день.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="lines" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0c1220; padding:14px; display:flex; flex-direction:column; gap:8px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="preview"><div class="pname">ALX_GREEN</div><div class="meta">72% · +180 сегодня</div><div class="bar-mini" id="bm3"></div></div>
+        <div class="preview"><div class="pname">P1AN_1VAN</div><div class="meta">55% · +95 сегодня</div><div class="bar-mini" id="bm4"></div></div>
+      </div>
+      <div class="preview">
+        <div class="chart-label">Очки за день</div>
+        <svg width="100%" height="80" viewBox="0 0 300 80" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="glx" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="giv" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#059669" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid -->
+          <line x1="0" y1="26" x2="300" y2="26" stroke="#131e30" stroke-width="1"/>
+          <line x1="0" y1="52" x2="300" y2="52" stroke="#131e30" stroke-width="1"/>
+
+          <!-- ALX area+line -->
+          <path d="M0,44 L50,52 L100,38 L150,48 L200,30 L250,42 L300,20 L300,80 L0,80Z" fill="url(#glx)"/>
+          <path d="M0,44 L50,52 L100,38 L150,48 L200,30 L250,42 L300,20" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+          <circle cx="300" cy="20" r="3" fill="#fbbf24"/>
+
+          <!-- IVAN area+line -->
+          <path d="M0,56 L50,60 L100,50 L150,58 L200,46 L250,54 L300,38 L300,80 L0,80Z" fill="url(#giv)"/>
+          <path d="M0,56 L50,60 L100,50 L150,58 L200,46 L250,54 L300,38" fill="none" stroke="#059669" stroke-width="1.5"/>
+          <circle cx="300" cy="38" r="3" fill="#34d399"/>
+
+          <text x="4" y="18" font-size="8" fill="#f59e0b" font-weight="600" font-family="Inter,sans-serif">ALX</text>
+          <text x="4" y="36" font-size="8" fill="#059669" font-weight="600" font-family="Inter,sans-serif">IVN</text>
+        </svg>
+        <div style="display:flex; justify-content:space-between; font-size:8px; color:#1e293b; letter-spacing:1px; margin-top:2px;">
+          <span>6 дней назад</span><span>сегодня</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Линейный с заливкой — обе линии</h3>
+      <p>Мягче смотрится, хорошо видна общая тенденция. Сегодняшняя точка подсвечена.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function miniBar(id, gf, grf) {
+  var b = document.getElementById(id); if (!b) return;
+  var n = 66;
+  var gn = Math.round(n*gf), grn = Math.round(n*grf);
+  for (var i=0;i<n;i++){
+    var s=document.createElement('div');
+    s.style.cssText='width:2px;min-width:2px;flex-shrink:0;border-radius:1px;';
+    var last=(i===gn+grn-1);
+    if(i<gn){s.style.background=(last&&grn===0)?'#fbbf24':'#c47f17';}
+    else if(i<gn+grn){s.style.background=last?'#34d399':'#059669';}
+    else{s.style.background='#131e30';}
+    b.appendChild(s);
+  }
+}
+miniBar('bm1',0.62,0.10); miniBar('bm2',0.49,0.06);
+miniBar('bm3',0.62,0.10); miniBar('bm4',0.49,0.06);
+</script>

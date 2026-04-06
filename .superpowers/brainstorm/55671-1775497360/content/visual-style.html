@@ -1,0 +1,100 @@
+<h2>Визуальный стиль приложения</h2>
+<p class="subtitle">Выбери атмосферу — это задаст цвета, шрифты и общую эстетику</p>
+
+<div class="cards">
+  <div class="card" data-choice="military" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 20px; min-height: 160px; display: flex; flex-direction: column; gap: 8px;">
+      <div style="color: #e94560; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700;">СЕЗОН 19 · БОЕВОЙ ПРОПУСК</div>
+      <div style="color: #fff; font-size: 22px; font-weight: 900; letter-spacing: 1px;">ALX_Green</div>
+      <div style="background: #0f3460; border: 1px solid #e94560; border-radius: 4px; height: 12px; position: relative; overflow: hidden; margin-top: 4px;">
+        <div style="background: linear-gradient(90deg, #e94560, #ff6b35); width: 72%; height: 100%;"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; color: #8892b0; font-size: 10px;">
+        <span>3 600 / 5 000 очков</span>
+        <span>72%</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;">
+        <div style="background: rgba(233,69,96,0.15); border: 1px solid rgba(233,69,96,0.4); border-radius: 4px; padding: 6px; text-align: center;">
+          <div style="color: #e94560; font-size: 14px; font-weight: 700;">Гл. 1</div>
+          <div style="color: #64748b; font-size: 9px;">КУПЛЕНО</div>
+        </div>
+        <div style="background: rgba(255,107,53,0.15); border: 1px solid rgba(255,107,53,0.4); border-radius: 4px; padding: 6px; text-align: center;">
+          <div style="color: #ff6b35; font-size: 14px; font-weight: 700;">Гл. 2</div>
+          <div style="color: #64748b; font-size: 9px;">В ПРОЦЕССЕ</div>
+        </div>
+        <div style="background: rgba(100,116,139,0.1); border: 1px solid rgba(100,116,139,0.3); border-radius: 4px; padding: 6px; text-align: center;">
+          <div style="color: #475569; font-size: 14px; font-weight: 700;">Гл. 3</div>
+          <div style="color: #334155; font-size: 9px;">ЗАБЛОК.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Тёмная игровая тема</h3>
+      <p>Тёмный фон, красно-оранжевые акценты, военный шрифт. Атмосфера Мира Танков.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="clean" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: #f8fafc; padding: 20px; min-height: 160px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #e2e8f0;">
+      <div style="color: #64748b; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;">Сезон 19 · Боевой пропуск</div>
+      <div style="color: #1e293b; font-size: 22px; font-weight: 800;">ALX_Green</div>
+      <div style="background: #e2e8f0; border-radius: 9999px; height: 8px; overflow: hidden; margin-top: 4px;">
+        <div style="background: linear-gradient(90deg, #3b82f6, #6366f1); width: 72%; height: 100%; border-radius: 9999px;"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; color: #94a3b8; font-size: 10px;">
+        <span>3 600 / 5 000 очков</span>
+        <span>72%</span>
+      </div>
+      <div style="display: flex; gap: 6px; margin-top: 8px;">
+        <div style="background: #dbeafe; border-radius: 8px; padding: 8px 12px; flex: 1; text-align: center;">
+          <div style="color: #2563eb; font-size: 13px; font-weight: 600;">Гл. 1 ✓</div>
+          <div style="color: #93c5fd; font-size: 9px;">Завершена</div>
+        </div>
+        <div style="background: #ede9fe; border-radius: 8px; padding: 8px 12px; flex: 1; text-align: center;">
+          <div style="color: #7c3aed; font-size: 13px; font-weight: 600;">Гл. 2</div>
+          <div style="color: #c4b5fd; font-size: 9px;">В процессе</div>
+        </div>
+        <div style="background: #f1f5f9; border-radius: 8px; padding: 8px 12px; flex: 1; text-align: center;">
+          <div style="color: #94a3b8; font-size: 13px; font-weight: 600;">Гл. 3</div>
+          <div style="color: #cbd5e1; font-size: 9px;">Заблок.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Чистый современный дашборд</h3>
+      <p>Светлый фон, синие/фиолетовые акценты. Читаемо и минималистично.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="hybrid" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 20px; min-height: 160px; display: flex; flex-direction: column; gap: 8px;">
+      <div style="color: #fbbf24; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600;">⬡ СЕЗОН 19</div>
+      <div style="color: #f1f5f9; font-size: 22px; font-weight: 800;">ALX_Green</div>
+      <div style="background: #334155; border-radius: 9999px; height: 10px; overflow: hidden; margin-top: 4px; border: 1px solid #475569;">
+        <div style="background: linear-gradient(90deg, #fbbf24, #f59e0b); width: 72%; height: 100%; border-radius: 9999px;"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; color: #94a3b8; font-size: 10px;">
+        <span>3 600 / 5 000 очков</span>
+        <span style="color: #fbbf24; font-weight: 600;">72%</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;">
+        <div style="background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.35); border-radius: 6px; padding: 6px; text-align: center;">
+          <div style="color: #fbbf24; font-size: 14px; font-weight: 700;">Гл. 1</div>
+          <div style="color: #78716c; font-size: 9px;">КУПЛЕНО</div>
+        </div>
+        <div style="background: rgba(251,191,36,0.06); border: 1px solid rgba(251,191,36,0.2); border-radius: 6px; padding: 6px; text-align: center;">
+          <div style="color: #d97706; font-size: 14px; font-weight: 700;">Гл. 2</div>
+          <div style="color: #78716c; font-size: 9px;">В ПРОЦЕССЕ</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 6px; text-align: center;">
+          <div style="color: #475569; font-size: 14px; font-weight: 700;">Гл. 3</div>
+          <div style="color: #334155; font-size: 9px;">ЗАБЛОК.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Тёмная с золотыми акцентами</h3>
+      <p>Тёмный slate-фон, золотые/янтарные акценты. Премиальный вид без лишнего шума.</p>
+    </div>
+  </div>
+</div>

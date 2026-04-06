@@ -1,0 +1,129 @@
+<h2>Вид полосы прогресса главы</h2>
+<p class="subtitle">Делений много, зелёный — прогресс за сегодня, золотой — накопленный ранее</p>
+
+<div class="cards">
+  <div class="card" data-choice="segmented-stacked" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: #0f172a; padding: 20px; min-height: 200px;">
+      <div style="color: #fbbf24; font-size: 9px; letter-spacing: 2px; font-weight: 700; margin-bottom: 10px;">ГЛАВА 2 · 680 / 1 000 очков</div>
+
+      <!-- Segmented bar with many divisions -->
+      <div style="position: relative; height: 20px; background: #1e293b; border-radius: 4px; border: 1px solid #334155; overflow: hidden; margin-bottom: 6px;">
+        <!-- Previous progress (gold) -->
+        <div style="position: absolute; left: 0; top: 0; width: 50%; height: 100%; background: linear-gradient(90deg, #92400e, #b45309, #d97706);"></div>
+        <!-- Today's progress (green) -->
+        <div style="position: absolute; left: 50%; top: 0; width: 18%; height: 100%; background: linear-gradient(90deg, #166534, #15803d, #16a34a);"></div>
+        <!-- Tick marks -->
+        <div style="position: absolute; inset: 0; display: flex;">
+          <!-- 20 ticks = every 5% -->
+          <div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div>
+          <div style="flex:1;border-right:1px solid rgba(0,0,0,0.5);background:rgba(255,255,255,0.04)"></div>
+          <div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div>
+          <div style="flex:1;border-right:1px solid rgba(0,0,0,0.5);background:rgba(255,255,255,0.04)"></div>
+          <div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div>
+          <div style="flex:1;border-right:1px solid rgba(0,0,0,0.5);background:rgba(255,255,255,0.04)"></div>
+          <div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div>
+          <div style="flex:1;"></div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 12px; font-size: 9px; margin-bottom: 16px;">
+        <span style="color: #d97706;">■ 500 ранее</span>
+        <span style="color: #16a34a;">■ +180 сегодня</span>
+        <span style="color: #475569;">■ 320 осталось</span>
+      </div>
+
+      <!-- Overall bar -->
+      <div style="color: #64748b; font-size: 9px; letter-spacing: 2px; font-weight: 700; margin-bottom: 8px;">ОБЩИЙ ПРОГРЕСС · ВСЕ ГЛАВЫ</div>
+      <div style="position: relative; height: 14px; background: #1e293b; border-radius: 4px; border: 1px solid #334155; overflow: hidden; margin-bottom: 4px;">
+        <div style="position: absolute; left: 0; top: 0; width: 55%; height: 100%; background: linear-gradient(90deg, #92400e, #d97706);"></div>
+        <div style="position: absolute; left: 55%; top: 0; width: 10%; height: 100%; background: linear-gradient(90deg, #166534, #16a34a);"></div>
+        <div style="position: absolute; inset: 0; display: flex;">
+          <div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div>
+          <div style="flex:1;border-right:1px solid rgba(0,0,0,0.5)"></div>
+          <div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div>
+          <div style="flex:1;border-right:1px solid rgba(0,0,0,0.5)"></div>
+          <div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div>
+          <div style="flex:1;border-right:1px solid rgba(0,0,0,0.5)"></div>
+          <div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div><div style="flex:1;border-right:1px solid rgba(0,0,0,0.4)"></div>
+          <div style="flex:1;"></div>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 9px; color: #475569;">
+        <span>55% ранее + <span style="color:#16a34a">+10% сегодня</span> = <span style="color:#fbbf24">65% итого</span></span>
+        <span>3 250 / 5 000</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Разделённая полоса + общий итог снизу</h3>
+      <p>По каждой главе — одна широкая полоса с делениями. Общий прогресс отдельной строкой внизу карточки.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="blocks" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: #0f172a; padding: 20px; min-height: 200px;">
+      <div style="color: #fbbf24; font-size: 9px; letter-spacing: 2px; font-weight: 700; margin-bottom: 10px;">ГЛАВА 2 · 680 / 1 000 очков</div>
+
+      <!-- Block/pip style -->
+      <div style="display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; margin-bottom: 6px;">
+        <!-- 10 gold (previous) -->
+        <div style="height:16px;background:#d97706;border-radius:2px;"></div>
+        <div style="height:16px;background:#d97706;border-radius:2px;"></div>
+        <div style="height:16px;background:#d97706;border-radius:2px;"></div>
+        <div style="height:16px;background:#d97706;border-radius:2px;"></div>
+        <div style="height:16px;background:#d97706;border-radius:2px;"></div>
+        <div style="height:16px;background:#d97706;border-radius:2px;"></div>
+        <div style="height:16px;background:#d97706;border-radius:2px;"></div>
+        <div style="height:16px;background:#d97706;border-radius:2px;"></div>
+        <div style="height:16px;background:#d97706;border-radius:2px;"></div>
+        <div style="height:16px;background:#d97706;border-radius:2px;"></div>
+        <!-- 4 green (today) -->
+        <div style="height:16px;background:#16a34a;border-radius:2px;"></div>
+        <div style="height:16px;background:#16a34a;border-radius:2px;"></div>
+        <div style="height:16px;background:#16a34a;border-radius:2px;"></div>
+        <div style="height:16px;background:#16a34a;border-radius:2px;"></div>
+        <!-- 6 empty -->
+        <div style="height:16px;background:#1e293b;border-radius:2px;border:1px solid #334155;"></div>
+        <div style="height:16px;background:#1e293b;border-radius:2px;border:1px solid #334155;"></div>
+        <div style="height:16px;background:#1e293b;border-radius:2px;border:1px solid #334155;"></div>
+        <div style="height:16px;background:#1e293b;border-radius:2px;border:1px solid #334155;"></div>
+        <div style="height:16px;background:#1e293b;border-radius:2px;border:1px solid #334155;"></div>
+        <div style="height:16px;background:#1e293b;border-radius:2px;border:1px solid #334155;"></div>
+      </div>
+      <div style="display: flex; gap: 12px; font-size: 9px; margin-bottom: 16px;">
+        <span style="color: #d97706;">■ 500 ранее</span>
+        <span style="color: #16a34a;">■ +180 сегодня</span>
+        <span style="color: #475569;">■ 320 осталось</span>
+      </div>
+
+      <!-- Overall -->
+      <div style="color: #64748b; font-size: 9px; letter-spacing: 2px; font-weight: 700; margin-bottom: 8px;">ОБЩИЙ ПРОГРЕСС</div>
+      <div style="display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; margin-bottom: 4px;">
+        <div style="height:10px;background:#d97706;border-radius:1px;"></div>
+        <div style="height:10px;background:#d97706;border-radius:1px;"></div>
+        <div style="height:10px;background:#d97706;border-radius:1px;"></div>
+        <div style="height:10px;background:#d97706;border-radius:1px;"></div>
+        <div style="height:10px;background:#d97706;border-radius:1px;"></div>
+        <div style="height:10px;background:#d97706;border-radius:1px;"></div>
+        <div style="height:10px;background:#d97706;border-radius:1px;"></div>
+        <div style="height:10px;background:#d97706;border-radius:1px;"></div>
+        <div style="height:10px;background:#d97706;border-radius:1px;"></div>
+        <div style="height:10px;background:#d97706;border-radius:1px;"></div>
+        <div style="height:10px;background:#d97706;border-radius:1px;"></div>
+        <div style="height:10px;background:#16a34a;border-radius:1px;"></div>
+        <div style="height:10px;background:#16a34a;border-radius:1px;"></div>
+        <div style="height:10px;background:#1e293b;border-radius:1px;border:1px solid #334155;"></div>
+        <div style="height:10px;background:#1e293b;border-radius:1px;border:1px solid #334155;"></div>
+        <div style="height:10px;background:#1e293b;border-radius:1px;border:1px solid #334155;"></div>
+        <div style="height:10px;background:#1e293b;border-radius:1px;border:1px solid #334155;"></div>
+        <div style="height:10px;background:#1e293b;border-radius:1px;border:1px solid #334155;"></div>
+        <div style="height:10px;background:#1e293b;border-radius:1px;border:1px solid #334155;"></div>
+        <div style="height:10px;background:#1e293b;border-radius:1px;border:1px solid #334155;"></div>
+      </div>
+      <div style="font-size: 9px; color: #475569;">65% · 3 250 / 5 000 · <span style="color:#16a34a">+10% сегодня</span></div>
+    </div>
+    <div class="card-body">
+      <h3>B — Блоки/пипсы (пиксельный стиль)</h3>
+      <p>Каждый блок = 5% главы. Визуально считаемо, напоминает игровые UI из 90-х. Общий прогресс тоже блоками.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,131 @@
+<h2>Заголовки карточки игрока</h2>
+<p class="subtitle">Выбери стиль — потом доработаем детали</p>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Orbitron:wght@700;900&family=Inter:wght@400;600;800;900&family=Bebas+Neue&display=swap');
+
+.card-preview {
+  background: #0c1220;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 20px 22px 16px;
+  margin-bottom: 6px;
+}
+.bar-mini {
+  height: 10px;
+  background: #080e18;
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  gap: 1px;
+  margin-top: 8px;
+}
+</style>
+
+<div class="cards">
+
+  <!-- A: Military/Stencil -->
+  <div class="card" data-choice="military" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0c1220; padding:16px;">
+      <div class="card-preview">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:4px; color:#f59e0b; line-height:1;">ALX_GREEN</div>
+        <div style="font-family:'Rajdhani',sans-serif; font-size:11px; letter-spacing:3px; color:#475569; margin-top:2px; text-transform:uppercase;">Сезон 19 · Боевой пропуск</div>
+        <div style="font-family:'Rajdhani',sans-serif; font-size:10px; letter-spacing:2px; color:#334155; margin-top:10px; text-transform:uppercase;">Глава 2 · 680 / 1 000</div>
+        <div class="bar-mini" id="hbar-a"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Военный / Трафаретный</h3>
+      <p>Bebas Neue + Rajdhani. Широкий, грубый. Похоже на надписи на технике.</p>
+    </div>
+  </div>
+
+  <!-- B: Tactical HUD -->
+  <div class="card" data-choice="hud" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0c1220; padding:16px;">
+      <div class="card-preview">
+        <div style="display:flex; align-items:baseline; gap:10px;">
+          <div style="font-family:'Orbitron',sans-serif; font-size:20px; letter-spacing:2px; color:#fbbf24; font-weight:900;">ALX_GREEN</div>
+          <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:#334155; letter-spacing:1px;">S19</div>
+        </div>
+        <div style="font-family:'Orbitron',sans-serif; font-size:9px; letter-spacing:2px; color:#374151; margin-top:3px;">BATTLE PASS · ACTIVE</div>
+        <div style="font-family:'Orbitron',sans-serif; font-size:9px; letter-spacing:1px; color:#374151; margin-top:10px;">CH.2 · 680 / 1 000</div>
+        <div class="bar-mini" id="hbar-b"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Тактический HUD</h3>
+      <p>Orbitron. Ощущение прицела, военного интерфейса. Строгий и технологичный.</p>
+    </div>
+  </div>
+
+  <!-- C: Clean Bold -->
+  <div class="card" data-choice="clean" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0c1220; padding:16px;">
+      <div class="card-preview">
+        <div style="font-family:'Inter',sans-serif; font-size:22px; font-weight:900; color:#f1f5f9; letter-spacing:0.5px;">ALX_GREEN</div>
+        <div style="display:flex; align-items:center; gap:6px; margin-top:3px;">
+          <div style="width:6px; height:6px; border-radius:50%; background:#f59e0b;"></div>
+          <div style="font-family:'Inter',sans-serif; font-size:11px; font-weight:600; color:#475569; letter-spacing:1px; text-transform:uppercase;">Сезон 19 · Боевой пропуск</div>
+        </div>
+        <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; color:#374151; letter-spacing:1px; text-transform:uppercase; margin-top:10px;">Глава 2 · 680 / 1 000</div>
+        <div class="bar-mini" id="hbar-c"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Чистый жирный</h3>
+      <p>Inter 900. Современно и читаемо. Никнейм крупный и белый, метаданные серые.</p>
+    </div>
+  </div>
+
+  <!-- D: Mixed — Bebas + Inter -->
+  <div class="card" data-choice="mixed" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0c1220; padding:16px;">
+      <div class="card-preview">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between;">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:30px; letter-spacing:3px; color:#fbbf24;">ALX_GREEN</div>
+          <div style="font-family:'Inter',sans-serif; font-size:22px; font-weight:800; color:#1e3a5f;">S19</div>
+        </div>
+        <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; color:#374151; letter-spacing:2px; text-transform:uppercase; margin-top:1px;">Боевой пропуск</div>
+        <div style="font-family:'Inter',sans-serif; font-size:10px; font-weight:600; color:#374151; letter-spacing:1px; text-transform:uppercase; margin-top:10px;">Гл. 2 &nbsp;·&nbsp; <span style="color:#f59e0b">680</span> / 1 000</div>
+        <div class="bar-mini" id="hbar-d"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>D — Bebas никнейм + Inter детали</h3>
+      <p>Крупный трафаретный никнейм в золоте, детали тихим Inter. Баланс между игровым и читаемым.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function miniBar(id, gf, grf) {
+  var b = document.getElementById(id);
+  if (!b) return;
+  var w = b.clientWidth || 260;
+  var n = Math.floor(w / 3);
+  var gn = Math.round(n * gf);
+  var grn = Math.round(n * grf);
+  for (var i = 0; i < n; i++) {
+    var s = document.createElement('div');
+    s.style.width = '2px';
+    s.style.minWidth = '2px';
+    s.style.flexShrink = '0';
+    s.style.borderRadius = '1px';
+    var last = (i === gn + grn - 1);
+    if (i < gn) {
+      s.style.background = last && grn === 0 ? '#fbbf24' : '#c47f17';
+    } else if (i < gn + grn) {
+      s.style.background = last ? '#34d399' : '#059669';
+    } else {
+      s.style.background = '#131e30';
+    }
+    b.appendChild(s);
+  }
+}
+miniBar('hbar-a', 0.5, 0.18);
+miniBar('hbar-b', 0.5, 0.18);
+miniBar('hbar-c', 0.5, 0.18);
+miniBar('hbar-d', 0.5, 0.18);
+</script>

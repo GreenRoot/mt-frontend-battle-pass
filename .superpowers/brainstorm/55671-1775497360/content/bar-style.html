@@ -1,0 +1,117 @@
+<h2>Стиль полоски прогресса</h2>
+<p class="subtitle">Мелкие деления, светятся — как в игре. Зелёный = сегодня, золотой = ранее.</p>
+
+<style>
+.wot-bar-wrap {
+  background: #0f172a;
+  padding: 24px 20px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+.wot-label {
+  color: #94a3b8;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.wot-bar {
+  display: flex;
+  gap: 1.5px;
+  height: 18px;
+  align-items: stretch;
+  background: #0a0f1a;
+  border-radius: 2px;
+  padding: 2px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.6);
+}
+.wot-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 9px;
+  color: #475569;
+}
+.lbl-gold { color: #f59e0b; }
+.lbl-green { color: #22c55e; }
+</style>
+
+<div class="wot-bar-wrap">
+  <div class="wot-label">Глава 1 — 1 000 / 1 000 · Завершена</div>
+  <div class="wot-bar" id="bar1"></div>
+  <div class="wot-meta">
+    <span><span class="lbl-gold">■ 950 ранее</span> &nbsp; <span class="lbl-green">■ +50 сегодня</span></span>
+    <span>100%</span>
+  </div>
+</div>
+
+<div class="wot-bar-wrap">
+  <div class="wot-label">Глава 2 — 680 / 1 000 · В процессе</div>
+  <div class="wot-bar" id="bar2"></div>
+  <div class="wot-meta">
+    <span><span class="lbl-gold">■ 500 ранее</span> &nbsp; <span class="lbl-green">■ +180 сегодня</span></span>
+    <span>68%</span>
+  </div>
+</div>
+
+<div class="wot-bar-wrap">
+  <div class="wot-label">Глава 3 — 0 / 1 000 · Не начата</div>
+  <div class="wot-bar" id="bar3"></div>
+  <div class="wot-meta">
+    <span>—</span>
+    <span>0%</span>
+  </div>
+</div>
+
+<div class="wot-bar-wrap" style="border: 1px solid rgba(251,191,36,0.2);">
+  <div class="wot-label" style="color:#fbbf24;">Общий прогресс — все главы</div>
+  <div class="wot-bar" id="bar-total" style="height: 14px;"></div>
+  <div class="wot-meta">
+    <span><span class="lbl-gold">■ 1 450 ранее</span> &nbsp; <span class="lbl-green">■ +230 сегодня</span></span>
+    <span style="color:#fbbf24; font-weight:700;">56%</span>
+  </div>
+</div>
+
+<script>
+function buildBar(id, total, goldCount, greenCount) {
+  const bar = document.getElementById(id);
+  const segs = [];
+  for (let i = 0; i < total; i++) {
+    const seg = document.createElement('div');
+    seg.style.flex = '1';
+    seg.style.borderRadius = '1px';
+    seg.style.transition = 'background 0.2s';
+
+    const isLastFilled = (i === goldCount + greenCount - 1);
+
+    if (i < goldCount) {
+      if (greenCount === 0 && isLastFilled) {
+        seg.style.background = '#f59e0b';
+        seg.style.boxShadow = '0 0 6px rgba(245,158,11,0.9), 0 0 2px rgba(255,255,255,0.2)';
+      } else {
+        seg.style.background = '#b45309';
+        seg.style.boxShadow = '0 0 3px rgba(180,83,9,0.5)';
+      }
+    } else if (i < goldCount + greenCount) {
+      if (isLastFilled) {
+        seg.style.background = '#22c55e';
+        seg.style.boxShadow = '0 0 7px rgba(34,197,94,0.9), 0 0 2px rgba(255,255,255,0.2)';
+      } else {
+        seg.style.background = '#166534';
+        seg.style.boxShadow = '0 0 3px rgba(22,101,52,0.5)';
+      }
+    } else {
+      seg.style.background = '#1a2438';
+    }
+
+    segs.push(seg);
+  }
+  segs.forEach(function(s) { bar.appendChild(s); });
+}
+
+buildBar('bar1',      40, 38, 2);
+buildBar('bar2',      40, 20, 7);
+buildBar('bar3',      40,  0, 0);
+buildBar('bar-total', 80, 46, 9);
+</script>

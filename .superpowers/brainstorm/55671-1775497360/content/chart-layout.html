@@ -1,0 +1,140 @@
+<h2>График истории прогресса</h2>
+<p class="subtitle">Как разместить и что показывать?</p>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&display=swap');
+.preview {
+  background: #0c1220;
+  border-radius: 8px;
+  padding: 16px;
+  font-family: 'Inter', sans-serif;
+}
+.player-name { font-size: 18px; font-weight: 900; color: #f1f5f9; letter-spacing: 0.5px; }
+.meta { font-size: 10px; font-weight: 600; color: #475569; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+.bar-mini { height: 10px; background: #080e18; border-radius: 2px; overflow: hidden; display: flex; gap: 1px; margin: 10px 0; }
+svg text { font-family: 'Inter', sans-serif; }
+</style>
+
+<div class="cards">
+
+  <!-- A: Shared comparison chart below both players -->
+  <div class="card" data-choice="shared" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0c1220; padding:14px; display:flex; flex-direction:column; gap:8px;">
+      <!-- Two player cards side by side -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="preview" style="padding:10px;">
+          <div class="player-name" style="font-size:14px;">ALX_GREEN</div>
+          <div class="meta">72% · +10% сегодня</div>
+          <div class="bar-mini" id="ca1"></div>
+        </div>
+        <div class="preview" style="padding:10px;">
+          <div class="player-name" style="font-size:14px;">P1AN_1VAN</div>
+          <div class="meta">55% · +6% сегодня</div>
+          <div class="bar-mini" id="ca2"></div>
+        </div>
+      </div>
+      <!-- Shared chart -->
+      <div class="preview" style="padding:10px;">
+        <div style="font-size:9px; font-weight:600; color:#374151; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px;">История прогресса</div>
+        <svg width="100%" height="70" viewBox="0 0 300 70" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="ga1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="ga2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#059669" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- ALX area -->
+          <path d="M0,62 L50,55 L100,46 L150,38 L200,28 L250,18 L300,10 L300,70 L0,70Z" fill="url(#ga1)"/>
+          <path d="M0,62 L50,55 L100,46 L150,38 L200,28 L250,18 L300,10" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+          <!-- IVAN area -->
+          <path d="M0,65 L50,60 L100,55 L150,50 L200,44 L250,36 L300,26 L300,70 L0,70Z" fill="url(#ga2)"/>
+          <path d="M0,65 L50,60 L100,55 L150,50 L200,44 L250,36 L300,26" fill="none" stroke="#059669" stroke-width="1.5"/>
+          <!-- Labels -->
+          <text x="4" y="8" font-size="8" fill="#f59e0b" font-weight="600">ALX</text>
+          <text x="4" y="24" font-size="8" fill="#059669" font-weight="600">IVN</text>
+        </svg>
+        <div style="display:flex; justify-content:space-between; font-size:8px; color:#1e3a5f; margin-top:2px; letter-spacing:1px;">
+          <span>7 дней назад</span><span>сегодня</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Один общий график под обоими</h3>
+      <p>Обе линии на одном графике — удобно сравнивать темп роста. Кто быстрее набирает очки.</p>
+    </div>
+  </div>
+
+  <!-- B: Chart inside each player card -->
+  <div class="card" data-choice="inline" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0c1220; padding:14px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <!-- Player 1 with own chart -->
+        <div class="preview" style="padding:10px; display:flex; flex-direction:column; gap:6px;">
+          <div class="player-name" style="font-size:14px;">ALX_GREEN</div>
+          <div class="meta">72% · +10% сегодня</div>
+          <div class="bar-mini" id="cb1"></div>
+          <svg width="100%" height="50" viewBox="0 0 140 50" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="gb1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,42 L23,36 L46,28 L70,20 L93,13 L117,7 L140,4 L140,50 L0,50Z" fill="url(#gb1)"/>
+            <path d="M0,42 L23,36 L46,28 L70,20 L93,13 L117,7 L140,4" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+            <circle cx="140" cy="4" r="2.5" fill="#fbbf24"/>
+          </svg>
+        </div>
+        <!-- Player 2 with own chart -->
+        <div class="preview" style="padding:10px; display:flex; flex-direction:column; gap:6px;">
+          <div class="player-name" style="font-size:14px;">P1AN_1VAN</div>
+          <div class="meta">55% · +6% сегодня</div>
+          <div class="bar-mini" id="cb2"></div>
+          <svg width="100%" height="50" viewBox="0 0 140 50" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="gb2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#059669" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,44 L23,40 L46,36 L70,30 L93,24 L117,18 L140,14 L140,50 L0,50Z" fill="url(#gb2)"/>
+            <path d="M0,44 L23,40 L46,36 L70,30 L93,24 L117,18 L140,14" fill="none" stroke="#059669" stroke-width="1.5"/>
+            <circle cx="140" cy="14" r="2.5" fill="#34d399"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Свой график внутри карточки</h3>
+      <p>Каждый игрок видит свою динамику. Карточки чуть выше, но компактнее по ширине.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function miniBar(id, gf, grf) {
+  var b = document.getElementById(id);
+  if (!b) return;
+  var w = 200;
+  var n = Math.floor(w / 3);
+  var gn = Math.round(n * gf);
+  var grn = Math.round(n * grf);
+  for (var i = 0; i < n; i++) {
+    var s = document.createElement('div');
+    s.style.width = '2px'; s.style.minWidth = '2px';
+    s.style.flexShrink = '0'; s.style.borderRadius = '1px';
+    var last = (i === gn + grn - 1);
+    if (i < gn) { s.style.background = (last && grn===0) ? '#fbbf24' : '#c47f17'; }
+    else if (i < gn + grn) { s.style.background = last ? '#34d399' : '#059669'; }
+    else { s.style.background = '#131e30'; }
+    b.appendChild(s);
+  }
+}
+miniBar('ca1', 0.62, 0.10); miniBar('ca2', 0.49, 0.06);
+miniBar('cb1', 0.62, 0.10); miniBar('cb2', 0.49, 0.06);
+</script>

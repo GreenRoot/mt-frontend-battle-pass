@@ -1,0 +1,126 @@
+<h2>Полоска прогресса</h2>
+<p class="subtitle">2–3px деления, золотой / изумрудный</p>
+
+<style>
+.wot-wrap {
+  background: #0c1220;
+  padding: 24px 20px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+.wot-label {
+  color: #64748b;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  font-family: monospace;
+}
+.wot-bar {
+  height: 16px;
+  background: #080e18;
+  border-radius: 2px;
+  padding: 2px 3px;
+  box-shadow: inset 0 1px 4px rgba(0,0,0,0.8);
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+}
+.wot-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 9px;
+  color: #334155;
+  font-family: monospace;
+}
+.g { color: #f59e0b; }
+.gr { color: #10b981; }
+</style>
+
+<div class="wot-wrap">
+  <div class="wot-label">Глава 1 — 1 000 / 1 000</div>
+  <div class="wot-bar" id="b1"></div>
+  <div class="wot-meta">
+    <span><span class="g">■ 950 ранее</span> &nbsp; <span class="gr">■ +50 сегодня</span></span>
+    <span class="g">100%</span>
+  </div>
+</div>
+
+<div class="wot-wrap">
+  <div class="wot-label">Глава 2 — 680 / 1 000</div>
+  <div class="wot-bar" id="b2"></div>
+  <div class="wot-meta">
+    <span><span class="g">■ 500 ранее</span> &nbsp; <span class="gr">■ +180 сегодня</span></span>
+    <span>68%</span>
+  </div>
+</div>
+
+<div class="wot-wrap">
+  <div class="wot-label">Глава 3 — 0 / 1 000</div>
+  <div class="wot-bar" id="b3"></div>
+  <div class="wot-meta">
+    <span>—</span><span>0%</span>
+  </div>
+</div>
+
+<div class="wot-wrap" style="border:1px solid rgba(245,158,11,0.25)">
+  <div class="wot-label" style="color:#f59e0b;">Общий прогресс</div>
+  <div class="wot-bar" id="bt" style="height:12px;"></div>
+  <div class="wot-meta">
+    <span><span class="g">■ 1 450 ранее</span> &nbsp; <span class="gr">■ +230 сегодня</span></span>
+    <span style="color:#f59e0b;font-weight:700;">56%</span>
+  </div>
+</div>
+
+<script>
+function buildBar(id, goldFrac, greenFrac) {
+  var bar = document.getElementById(id);
+  var width = bar.clientWidth || 700;
+  var segW = 2;
+  var gap = 1;
+  var n = Math.floor(width / (segW + gap));
+
+  var goldN  = Math.round(n * goldFrac);
+  var greenN = Math.round(n * greenFrac);
+
+  for (var i = 0; i < n; i++) {
+    var s = document.createElement('div');
+    s.style.width = segW + 'px';
+    s.style.minWidth = segW + 'px';
+    s.style.borderRadius = '1px';
+    s.style.flexShrink = '0';
+
+    var isLast = (i === goldN + greenN - 1);
+
+    if (i < goldN) {
+      if (greenN === 0 && isLast) {
+        s.style.background = '#fbbf24';
+        s.style.boxShadow = '0 0 5px rgba(251,191,36,0.95), 0 0 10px rgba(251,191,36,0.4)';
+      } else {
+        s.style.background = '#c47f17';
+        s.style.boxShadow = '0 0 2px rgba(196,127,23,0.4)';
+      }
+    } else if (i < goldN + greenN) {
+      if (isLast) {
+        s.style.background = '#34d399';
+        s.style.boxShadow = '0 0 5px rgba(52,211,153,0.95), 0 0 10px rgba(52,211,153,0.4)';
+      } else {
+        s.style.background = '#059669';
+        s.style.boxShadow = '0 0 2px rgba(5,150,105,0.4)';
+      }
+    } else {
+      s.style.background = '#131e30';
+    }
+
+    bar.appendChild(s);
+  }
+}
+
+buildBar('b1',  0.95, 0.05);
+buildBar('b2',  0.50, 0.18);
+buildBar('b3',  0,    0);
+buildBar('bt',  0.46, 0.10);
+</script>

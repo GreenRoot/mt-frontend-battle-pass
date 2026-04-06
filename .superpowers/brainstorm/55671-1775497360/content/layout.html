@@ -1,0 +1,108 @@
+<h2>Как отображать двух игроков?</h2>
+<p class="subtitle">Главная страница показывает прогресс ALX_Green и p1an_1van</p>
+
+<div class="cards">
+  <div class="card" data-choice="side-by-side" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: #0f172a; padding: 16px; min-height: 180px;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; height: 100%;">
+        <div style="background: #1e293b; border: 1px solid rgba(251,191,36,0.25); border-radius: 8px; padding: 12px;">
+          <div style="color: #fbbf24; font-size: 10px; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px;">ALX_GREEN</div>
+          <div style="background: #334155; border-radius: 4px; height: 6px; margin-bottom: 4px; overflow:hidden;"><div style="background: #fbbf24; width: 72%; height: 100%;"></div></div>
+          <div style="color: #94a3b8; font-size: 9px; margin-bottom: 8px;">72% · 3 600 / 5 000</div>
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <div style="background: rgba(251,191,36,0.1); border-radius: 3px; padding: 3px 6px; color: #fbbf24; font-size: 9px;">Гл.1 ██████ 100%</div>
+            <div style="background: rgba(251,191,36,0.06); border-radius: 3px; padding: 3px 6px; color: #d97706; font-size: 9px;">Гл.2 ████░░ 68%</div>
+            <div style="background: rgba(255,255,255,0.03); border-radius: 3px; padding: 3px 6px; color: #475569; font-size: 9px;">Гл.3 ░░░░░░ 0%</div>
+          </div>
+        </div>
+        <div style="background: #1e293b; border: 1px solid rgba(251,191,36,0.25); border-radius: 8px; padding: 12px;">
+          <div style="color: #fbbf24; font-size: 10px; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px;">P1AN_1VAN</div>
+          <div style="background: #334155; border-radius: 4px; height: 6px; margin-bottom: 4px; overflow:hidden;"><div style="background: #fbbf24; width: 55%; height: 100%;"></div></div>
+          <div style="color: #94a3b8; font-size: 9px; margin-bottom: 8px;">55% · 2 750 / 5 000</div>
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <div style="background: rgba(251,191,36,0.1); border-radius: 3px; padding: 3px 6px; color: #fbbf24; font-size: 9px;">Гл.1 ████░░ 80%</div>
+            <div style="background: rgba(251,191,36,0.06); border-radius: 3px; padding: 3px 6px; color: #d97706; font-size: 9px;">Гл.2 ██░░░░ 30%</div>
+            <div style="background: rgba(255,255,255,0.03); border-radius: 3px; padding: 3px 6px; color: #475569; font-size: 9px;">Гл.3 ░░░░░░ 0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Рядом на одной странице</h3>
+      <p>Оба игрока сразу видны и можно сравнивать визуально. Лучший выбор если главная цель — соревновательность.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="stacked" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: #0f172a; padding: 16px; min-height: 180px; display: flex; flex-direction: column; gap: 8px; justify-content: center;">
+      <div style="background: #1e293b; border: 1px solid rgba(251,191,36,0.25); border-radius: 8px; padding: 10px; display: flex; align-items: center; gap: 10px;">
+        <div style="flex: 1;">
+          <div style="color: #fbbf24; font-size: 10px; font-weight: 700; margin-bottom: 4px;">ALX_GREEN</div>
+          <div style="background: #334155; border-radius: 4px; height: 6px; overflow:hidden;"><div style="background: #fbbf24; width: 72%; height: 100%;"></div></div>
+        </div>
+        <div style="color: #fbbf24; font-size: 18px; font-weight: 800;">72%</div>
+      </div>
+      <div style="background: #1e293b; border: 1px solid rgba(251,191,36,0.25); border-radius: 8px; padding: 10px; display: flex; align-items: center; gap: 10px;">
+        <div style="flex: 1;">
+          <div style="color: #fbbf24; font-size: 10px; font-weight: 700; margin-bottom: 4px;">P1AN_1VAN</div>
+          <div style="background: #334155; border-radius: 4px; height: 6px; overflow:hidden;"><div style="background: #fbbf24; width: 55%; height: 100%;"></div></div>
+        </div>
+        <div style="color: #fbbf24; font-size: 18px; font-weight: 800;">55%</div>
+      </div>
+      <div style="background: #1e293b; border: 1px solid rgba(251,191,36,0.15); border-radius: 6px; padding: 8px; text-align: center; color: #64748b; font-size: 10px;">↓ Клик → детали главы</div>
+    </div>
+    <div class="card-body">
+      <h3>B — Стопкой с раскрытием деталей</h3>
+      <p>Компактный список игроков. Клик разворачивает главы. Хорошо масштабируется если добавишь больше игроков позже.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="full-comparison" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: #0f172a; padding: 16px; min-height: 180px;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <div style="display: grid; grid-template-columns: 80px 1fr 1fr; gap: 4px; align-items: center;">
+          <div style="color: #475569; font-size: 9px; text-align: right; padding-right: 6px;">Глава 1</div>
+          <div style="background: #1e293b; border-radius: 4px; padding: 4px 8px; text-align: center;">
+            <div style="background: #334155; border-radius: 3px; height: 5px; overflow:hidden; margin-bottom: 2px;"><div style="background: #fbbf24; width: 100%; height: 100%;"></div></div>
+            <div style="color: #fbbf24; font-size: 8px;">ALX ✓</div>
+          </div>
+          <div style="background: #1e293b; border-radius: 4px; padding: 4px 8px; text-align: center;">
+            <div style="background: #334155; border-radius: 3px; height: 5px; overflow:hidden; margin-bottom: 2px;"><div style="background: #f59e0b; width: 80%; height: 100%;"></div></div>
+            <div style="color: #f59e0b; font-size: 8px;">IVN 80%</div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 80px 1fr 1fr; gap: 4px; align-items: center;">
+          <div style="color: #475569; font-size: 9px; text-align: right; padding-right: 6px;">Глава 2</div>
+          <div style="background: #1e293b; border-radius: 4px; padding: 4px 8px; text-align: center;">
+            <div style="background: #334155; border-radius: 3px; height: 5px; overflow:hidden; margin-bottom: 2px;"><div style="background: #d97706; width: 68%; height: 100%;"></div></div>
+            <div style="color: #d97706; font-size: 8px;">ALX 68%</div>
+          </div>
+          <div style="background: #1e293b; border-radius: 4px; padding: 4px 8px; text-align: center;">
+            <div style="background: #334155; border-radius: 3px; height: 5px; overflow:hidden; margin-bottom: 2px;"><div style="background: #d97706; width: 30%; height: 100%;"></div></div>
+            <div style="color: #d97706; font-size: 8px;">IVN 30%</div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 80px 1fr 1fr; gap: 4px; align-items: center;">
+          <div style="color: #475569; font-size: 9px; text-align: right; padding-right: 6px;">Глава 3</div>
+          <div style="background: #1e293b; border-radius: 4px; padding: 4px 8px; text-align: center;">
+            <div style="background: #334155; border-radius: 3px; height: 5px; overflow:hidden; margin-bottom: 2px;"><div style="background: #475569; width: 0%; height: 100%;"></div></div>
+            <div style="color: #475569; font-size: 8px;">ALX —</div>
+          </div>
+          <div style="background: #1e293b; border-radius: 4px; padding: 4px 8px; text-align: center;">
+            <div style="background: #334155; border-radius: 3px; height: 5px; overflow:hidden; margin-bottom: 2px;"><div style="background: #475569; width: 0%; height: 100%;"></div></div>
+            <div style="color: #475569; font-size: 8px;">IVN —</div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 80px 1fr 1fr; gap: 4px; align-items: center; margin-top: 4px; padding-top: 6px; border-top: 1px solid #1e293b;">
+          <div style="color: #64748b; font-size: 9px; text-align: right; padding-right: 6px;">ИТОГО</div>
+          <div style="color: #fbbf24; font-size: 11px; font-weight: 700; text-align: center;">72%</div>
+          <div style="color: #f59e0b; font-size: 11px; font-weight: 700; text-align: center;">55%</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Сравнительная таблица по главам</h3>
+      <p>Главы как строки, игроки как столбцы. Сразу видно кто отстаёт в каждой главе.</p>
+    </div>
+  </div>
+</div>
