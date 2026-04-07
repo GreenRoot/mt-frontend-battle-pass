@@ -36,10 +36,9 @@ export interface DailyDelta {
   points: number
 }
 
-// MSK = UTC+3
-function toMskDate(isoString: string): string {
-  const ms = new Date(isoString).getTime() + 3 * 60 * 60 * 1000
-  return new Date(ms).toISOString().slice(0, 10)
+// WoT game day = UTC date (daily reset at 00:00 UTC = 03:00 MSK)
+function toGameDate(isoString: string): string {
+  return isoString.slice(0, 10)
 }
 
 export function buildDailyDeltas(
@@ -53,58 +52,73 @@ export function buildDailyDeltas(
 
   if (playerSnaps.length === 0) return []
 
-  // Group by MSK day, keeping the last snapshot of each day
-  const byDay = new Map<string, Snapshot>()
+  // Group by game date (UTC), keeping first and last snapshot per day
+  const byDay = new Map<string, { first: Snapshot; last: Snapshot }>()
   for (const snap of playerSnaps) {
-    byDay.set(toMskDate(snap.created_at), snap)
+    const d = toGameDate(snap.created_at)
+    const existing = byDay.get(d)
+    if (!existing) {
+      byDay.set(d, { first: snap, last: snap })
+    } else {
+      byDay.set(d, { first: existing.first, last: snap })
+    }
   }
   const days = Array.from(byDay.entries()).sort(([a], [b]) => a.localeCompare(b))
 
-  const firstDateStr = days[0][0]
-  const firstTotal = totalPoints(days[0][1]).pts
-
+  const firstDayStr = days[0][0]
   const seasonStartStr = seasonStart.toISOString().slice(0, 10)
   const msPerDay = 24 * 60 * 60 * 1000
-  const daysCount = Math.max(
-    1,
+
+  // Historical days = season start up to (but not including) the first data day
+  const historicalDays = Math.max(
+    0,
     Math.round(
-      (new Date(firstDateStr).getTime() - new Date(seasonStartStr).getTime()) / msPerDay,
-    ) + 1,
+      (new Date(firstDayStr).getTime() - new Date(seasonStartStr).getTime()) / msPerDay,
+    ),
   )
-  const dailyAvg = Math.round(firstTotal / daysCount)
+
+  const firstLastTotal = totalPoints(days[0][1].last).pts
+  const dailyAvg = historicalDays > 0 ? Math.round(firstLastTotal / historicalDays) : 0
 
   const result: DailyDelta[] = []
 
-  // Fill days before first snapshot with average
-  for (let i = 0; i < daysCount - 1; i++) {
+  // Fill historical days with average
+  for (let i = 0; i < historicalDays; i++) {
     const d = new Date(new Date(seasonStartStr).getTime() + i * msPerDay)
     result.push({ date: d.toISOString().slice(0, 10), points: dailyAvg })
   }
 
-  // First snapshot day gets the average
-  result.push({ date: days[0][0], points: dailyAvg })
-
-  // Subsequent days: delta between consecutive days
-  for (let i = 1; i < days.length; i++) {
-    const delta = Math.max(
-      0,
-      totalPoints(days[i][1]).pts - totalPoints(days[i - 1][1]).pts,
-    )
-    result.push({ date: days[i][0], points: delta })
+  // Each data day: within-day delta (last snapshot - first snapshot of that day)
+  for (const [date, { first, last }] of days) {
+    const delta = Math.max(0, totalPoints(last).pts - totalPoints(first).pts)
+    result.push({ date, points: delta })
   }
 
   return result
 }
 
-// Returns the most recent snapshot from a previous calendar day (MSK), or null
+// Returns the most recent snapshot from a previous calendar day (UTC game day), or null
 export function getPrevDaySnapshot(
   history: Snapshot[],
   player: string,
   currentCreatedAt: string,
 ): Snapshot | null {
-  const currentDay = toMskDate(currentCreatedAt)
+  const currentDay = toGameDate(currentCreatedAt)
   const playerSnaps = history
-    .filter(s => s.player === player && toMskDate(s.created_at) < currentDay)
+    .filter(s => s.player === player && toGameDate(s.created_at) < currentDay)
     .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+  return playerSnaps[0] ?? null
+}
+
+// Returns the earliest snapshot from the same calendar day (UTC game day), or null
+export function getTodayStartSnapshot(
+  history: Snapshot[],
+  player: string,
+  currentCreatedAt: string,
+): Snapshot | null {
+  const currentDay = toGameDate(currentCreatedAt)
+  const playerSnaps = history
+    .filter(s => s.player === player && toGameDate(s.created_at) === currentDay)
+    .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
   return playerSnaps[0] ?? null
 }

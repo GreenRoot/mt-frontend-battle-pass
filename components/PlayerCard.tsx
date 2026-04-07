@@ -3,12 +3,9 @@ import { useEffect, useRef, useState } from 'react'
 import { ChapterRow } from './ChapterRow'
 import { SegmentedBar } from './SegmentedBar'
 import { AnimatedNumber } from './AnimatedNumber'
+import { TimeBar } from './TimeBar'
 import { totalPoints, getTodayDelta, CHAPTER_ORDER } from '@/lib/battlePass'
 import type { Snapshot } from '@/types/battlePass'
-
-const SEASON_START = new Date('2026-03-11T00:00:00.000Z').getTime()
-const SEASON_END   = new Date('2026-06-10T00:30:00.000Z').getTime()
-const SEASON_DURATION = SEASON_END - SEASON_START
 
 interface Props {
   snapshot: Snapshot
@@ -23,13 +20,6 @@ export function PlayerCard({ snapshot, prevSnapshot }: Props) {
   const [flashing, setFlashing] = useState(false)
   const prevIdRef = useRef(snapshot.id)
 
-  // Live time elapsed — updates every second
-  const [now, setNow] = useState(Date.now())
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 1000)
-    return () => clearInterval(t)
-  }, [])
-
   useEffect(() => {
     if (snapshot.id !== prevIdRef.current) {
       prevIdRef.current = snapshot.id
@@ -40,10 +30,6 @@ export function PlayerCard({ snapshot, prevSnapshot }: Props) {
     }
   }, [snapshot.id])
 
-  const timeElapsed = Math.max(0, Math.min(now - SEASON_START, SEASON_DURATION))
-  const timePct = (timeElapsed / SEASON_DURATION) * 100
-
-  // Sort chapters by canonical order
   const sortedChapters = [...snapshot.chapters].sort((a, b) => {
     const ai = CHAPTER_ORDER.indexOf(a.id)
     const bi = CHAPTER_ORDER.indexOf(b.id)
@@ -73,9 +59,8 @@ export function PlayerCard({ snapshot, prevSnapshot }: Props) {
         </div>
       </div>
 
-      {/* Overall + Time progress stacked */}
+      {/* Overall + Time progress */}
       <div className="flex flex-col gap-1">
-        {/* Overall progress */}
         <div className="flex justify-between items-baseline mb-1">
           <span className="text-xs font-semibold uppercase tracking-widest text-(--text-meta)">
             Общий прогресс
@@ -104,17 +89,7 @@ export function PlayerCard({ snapshot, prevSnapshot }: Props) {
           )}
         </div>
 
-        {/* Time progress */}
-        <SegmentedBar
-          max={SEASON_DURATION}
-          prev={timeElapsed}
-          today={0}
-          height={8}
-          variant="time"
-        />
-        <div className="flex justify-end text-xs font-mono" style={{ color: '#ef4444', opacity: 0.7 }}>
-          {timePct.toFixed(2)}% времени прошло
-        </div>
+        <TimeBar />
       </div>
 
       {/* Chapters */}

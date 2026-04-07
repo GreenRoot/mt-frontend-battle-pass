@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 interface Props {
   value: number
@@ -8,51 +8,52 @@ interface Props {
   format?: (n: number) => string
 }
 
-function easeOut(t: number): number {
-  return 1 - Math.pow(1 - t, 3)
-}
-
 export function AnimatedNumber({
   value,
-  duration = 3000,
+  duration = 800,
   className = '',
   format = (n) => Math.round(n).toString(),
 }: Props) {
-  const [display, setDisplay] = useState(value)
-  const [glowing, setGlowing] = useState(false)
-  const prevRef = useRef(value)
+  const spanRef = useRef<HTMLSpanElement>(null)
+  const fromRef = useRef(value)
   const rafRef = useRef<number | null>(null)
 
   useEffect(() => {
-    const from = prevRef.current
+    const from = fromRef.current
     const to = value
     if (from === to) return
 
-    setGlowing(false)
-    requestAnimationFrame(() => setGlowing(true))
+    const span = spanRef.current
+    if (span) {
+      span.style.animation = 'none'
+      // Restart glow animation on next frame
+      requestAnimationFrame(() => {
+        if (span) span.style.animation = `num-glow ${duration}ms ease-out forwards`
+      })
+    }
 
-    const startTime = performance.now()
-    const animate = (now: number) => {
-      const elapsed = now - startTime
-      const t = Math.min(elapsed / duration, 1)
-      const eased = easeOut(t)
-      setDisplay(from + (to - from) * eased)
+    const t0 = performance.now()
+    const tick = (now: number) => {
+      const t = Math.min((now - t0) / duration, 1)
+      const eased = 1 - Math.pow(1 - t, 3)
+      const cur = from + (to - from) * eased
+      if (span) span.textContent = format(cur)
       if (t < 1) {
-        rafRef.current = requestAnimationFrame(animate)
+        rafRef.current = requestAnimationFrame(tick)
       } else {
-        prevRef.current = to
-        setGlowing(false)
+        fromRef.current = to
+        if (span) span.textContent = format(to)
       }
     }
 
     if (rafRef.current) cancelAnimationFrame(rafRef.current)
-    rafRef.current = requestAnimationFrame(animate)
+    rafRef.current = requestAnimationFrame(tick)
     return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current) }
-  }, [value, duration])
+  }, [value, duration, format])
 
   return (
-    <span className={`${className} ${glowing ? 'num-glow' : ''}`}>
-      {format(display)}
+    <span ref={spanRef} className={className}>
+      {format(value)}
     </span>
   )
 }
